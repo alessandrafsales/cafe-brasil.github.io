@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#009739;--gd:#006b2a;--y:#FEDD00;--w:#fff;--bg:#fffdf0;--ink:#0b3d1e;--row:#0b3d1e33;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08230f;--ink:#f6f3d0;--row:#f6f3d055}}
+:root[data-theme="dark"]{--bg:#08230f;--ink:#f6f3d0;--row:#f6f3d055}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:linear-gradient(var(--y) 50%,var(--gd) 50%)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",Impact,sans-serif;line-height:.95;margin:0;letter-spacing:-.02em}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:6px;width:100%;background:var(--g);transform-origin:0 50%;transform:scaleX(0);z-index:50}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gd);outline-offset:3px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;background:var(--y);color:var(--gd);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem;padding:7rem 6vw 4rem;overflow:hidden}
+.hero h1{font-size:clamp(4rem,13vw,11rem);font-weight:800}
+.hero h1 span{display:inline-block;animation:drop .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes drop{from{transform:translateY(-120%) rotate(-12deg);opacity:0}}
+.hero p{font-size:1.3rem;max-width:30ch;margin:1.5rem 0 2rem;color:var(--ink)}
+.btn{display:inline-block;background:var(--g);color:#fff;font-weight:600;padding:.9rem 1.6rem;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--gd)}
+.hero svg{width:100%;max-width:420px;justify-self:center;position:relative;z-index:2}
+.bean{position:absolute;width:34px;height:22px;border-radius:50%;background:#7a4a1f;z-index:1}
+.bean::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;background:#3b220d;border-radius:3px}
+.steam{fill:none;stroke:var(--g);stroke-width:7;stroke-linecap:round;animation:steam 3s ease-in infinite}
+.steam:nth-child(2){animation-delay:1s}.steam:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}40%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+
+/* FLAGS */
+.bunt{position:absolute;left:0;right:0;top:calc(4.2rem + env(safe-area-inset-top,0px));display:flex;justify-content:space-around;z-index:3;pointer-events:none}
+.bunt::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gd);opacity:.55}
+.bunt span{display:block;width:clamp(26px,4.2vw,50px);transform-origin:50% 0;animation:sway 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+.bunt svg,.mf svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 0 #0003)}
+@keyframes sway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.mf{position:absolute;width:34px;z-index:1}
+/* MARQUEE */
+.mq{background:var(--g);color:var(--y);overflow:hidden;white-space:nowrap;padding:1rem 0;font:800 clamp(1.5rem,4vw,2.6rem)/1 "Bricolage Grotesque",sans-serif}
+.mq div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* STORY */
+.story{display:grid;grid-template-columns:1fr 1fr}
+.scene{position:sticky;top:0;height:100vh;background:var(--g);--fg:var(--y);display:grid;place-items:center;transition:background .7s;overflow:hidden}
+.scene[data-step="1"],.scene[data-step="3"]{background:var(--y);--fg:var(--gd)}
+.scene[data-step="2"]{background:var(--gd)}
+.scene svg{width:min(80%,440px)}
+.g{opacity:0;transform:translateY(24px) scale(.88);transform-origin:150px 220px;transition:opacity .6s,transform .7s cubic-bezier(.2,1.3,.4,1)}
+.scene[data-step="0"] .g0,.scene[data-step="1"] .g1,.scene[data-step="2"] .g2,.scene[data-step="3"] .g3{opacity:1;transform:none}
+.label{position:absolute;left:6%;bottom:5%;font:800 clamp(2.5rem,7vw,5.5rem)/1 "Bricolage Grotesque",sans-serif;color:var(--fg);transition:color .7s}
+.fl{transform-origin:150px 270px;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(1.15) scaleX(.94)}}
+.steps{background:var(--bg)}
+.step{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 7vw}
+.step h2{font-size:clamp(2.2rem,5vw,4rem);color:var(--g);margin-bottom:1rem}
+.step p{max-width:34ch;font-size:1.2rem}
+.step{opacity:.25;transition:opacity .5s}.step.on{opacity:1}
+
+/* MENU */
+.menu{padding:7rem 6vw;max-width:980px;margin:0 auto}
+.menu h2{font-size:clamp(2.8rem,8vw,6rem);color:var(--g);margin-bottom:2.5rem}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;align-items:baseline;gap:.8rem;padding:1.1rem 0;font-size:1.25rem}
+.menu li b{font:800 1.5rem "Bricolage Grotesque",sans-serif}
+.menu li i{flex:1;border-bottom:3px dotted var(--row);transform:translateY(-4px)}
+.menu li small{display:block;font-size:.95rem;opacity:.75}
+.menu li em{font-style:normal;font-weight:600;color:var(--g)}
+.menu li:hover b{color:var(--g)}
+
+/* NAV */
+.nav{position:absolute;top:calc(1.2rem + env(safe-area-inset-top,0px));left:6vw;right:6vw;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.nav strong{font:800 1.5rem "Bricolage Grotesque",sans-serif;color:var(--gd)}
+.nav a{color:var(--gd);text-decoration:none;font-weight:600;margin-left:1.4rem}
+.nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+/* ABOUT */
+.about{background:var(--y);color:#0b3d1e;padding:7rem 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.about h2{font-size:clamp(2.6rem,6.5vw,5rem);color:var(--gd);margin-bottom:1.5rem}
+.about p{max-width:46ch;font-size:1.2rem}
+.tl{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:5px solid var(--g)}
+.tl li{position:relative;padding-bottom:2.2rem}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:calc(-1.6rem - 13px);top:.5rem;width:21px;height:21px;border-radius:50%;background:#fff;border:5px solid var(--g)}
+.tl b{font:800 2.2rem "Bricolage Grotesque",sans-serif;display:block;color:var(--gd)}
+/* GALLERY */
+.gal{padding:6rem 6vw;max-width:1250px;margin:0 auto}
+.gal h2{font-size:clamp(2.8rem,8vw,6rem);color:var(--g);margin-bottom:2rem}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:1rem}
+.t{position:relative;border-radius:28px;display:grid;place-items:center;font-size:4.5rem;background:var(--b);color:var(--c);overflow:hidden}
+.t span:first-child{display:block;transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+.t:hover span:first-child{transform:scale(1.25) rotate(8deg)}
+.t small{position:absolute;left:1.1rem;bottom:.9rem;font:800 1.2rem "Bricolage Grotesque",sans-serif}
+.t1{grid-column:span 2;grid-row:span 2;font-size:9rem}.t4{grid-row:span 2}
+/* QUOTES */
+.quotes{background:var(--g);color:#fff;padding:6rem 6vw}
+.quotes h2{font-size:clamp(2.6rem,7vw,5rem);color:var(--y);margin-bottom:3rem}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.qs blockquote{margin:0;padding:1.7rem;background:var(--y);color:#0b3d1e;border-radius:26px 26px 26px 4px;font-size:1.15rem;transform:rotate(-1.5deg)}
+.qs blockquote:nth-child(2){transform:rotate(1deg) translateY(1.2rem);border-radius:26px 26px 4px 26px}
+.qs cite{display:block;margin-top:1rem;font-style:normal;font-weight:600;color:var(--gd)}
+/* TAKE AWAY */
+.take{padding:6rem 6vw;max-width:1150px;margin:0 auto}
+.take h2{font-size:clamp(2.6rem,7vw,5rem);color:var(--g);margin-bottom:2.5rem;max-width:14ch}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.tg h3{font-size:2.4rem;color:var(--g);margin-bottom:.6rem}
+.tg p{margin:0}
+/* FORM */
+.rf{display:grid;gap:.8rem;margin-top:2rem;max-width:380px}
+.rf input,.rf select{padding:.85rem 1rem;border-radius:14px;border:3px solid transparent;font:inherit;background:#fff;color:#0b3d1e}
+.rf input:focus-visible,.rf select:focus-visible{outline:none;border-color:var(--y)}
+.rf .btn{margin:0;border:0;cursor:pointer;font:inherit;font-weight:600}
+.ok{margin:0;font-weight:600;color:var(--y);min-height:1.6em}
+.ok.show{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+/* VISIT */
+.visit{background:var(--gd);color:#fff;padding:6rem 6vw;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.visit h2{font-size:clamp(2.8rem,8vw,6rem);color:var(--y)}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;font-size:1.2rem}
+.visit dt{font-weight:600;color:var(--y)}.visit dd{margin:0}
+.visit .btn{background:var(--y);color:var(--gd);margin-top:2rem}
+footer{background:var(--gd);color:#ffffffb0;text-align:center;padding:1.5rem;font-size:.9rem}
+
+@media (max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:8rem}.nav a:nth-child(n+3){display:none}.hero svg{max-width:260px}
+.story{display:block}
+.scene{height:48vh;z-index:5}
+.step{min-height:70vh}
+.visit,.about,.qs,.tg{grid-template-columns:1fr}.gg{grid-template-columns:repeat(2,1fr)}.t1{font-size:6rem}.qs blockquote:nth-child(2){transform:rotate(1deg)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step{opacity:1}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<nav class="nav" aria-label="Principal"><strong>Café Brasil</strong><div><a href="#historia">A história</a><a href="#sobre">Sobre</a><a href="#menu">Menu</a><a href="#visita">Visita</a></div></nav>
+
+<header class="hero" id="topo">
+  <div>
+    <h1 aria-label="Café Brasil"><span style="--i:0">C</span><span style="--i:1">a</span><span style="--i:2">f</span><span style="--i:3">é</span><br><span style="--i:4">B</span><span style="--i:5">r</span><span style="--i:6">a</span><span style="--i:7">s</span><span style="--i:8">i</span><span style="--i:9">l</span></h1>
+    <p>Café torrado em pequenos lotes e pão de queijo sempre quentinho.</p>
+    <a class="btn" href="#historia">Segue o grão</a>
+  </div>
+  <svg viewBox="0 0 300 300" role="img" aria-label="Chávena de café a fumegar">
+    <path class="steam" d="M110 95 C95 75 125 65 110 40"/><path class="steam" d="M150 95 C135 75 165 65 150 40"/><path class="steam" d="M190 95 C175 75 205 65 190 40"/>
+    <ellipse cx="150" cy="262" rx="110" ry="18" fill="#fff"/>
+    <path d="M70 120H230C230 200 200 255 150 255C100 255 70 200 70 120Z" fill="#fff"/>
+    <path d="M73 150H227L224 172H76Z" fill="#009739"/>
+    <path d="M230 138C285 130 285 205 222 212" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+    <ellipse cx="150" cy="120" rx="80" ry="12" fill="#5a3a1c"/>
+  </svg>
+</header>
+
+<div class="mq" aria-hidden="true"><div>Café Brasil ✺ Pão de queijo ✺ Brigadeiro ✺ Cafezinho ✺ Café Brasil ✺ Pão de queijo ✺ Brigadeiro ✺ Cafezinho ✺ Café Brasil ✺ Pão de queijo ✺ Brigadeiro ✺ Cafezinho ✺ Café Brasil ✺ Pão de queijo ✺ Brigadeiro ✺ Cafezinho ✺ </div></div>
+
+<section class="story" id="historia">
+  <div class="scene" id="scene" data-step="0" aria-hidden="true">
+    <svg viewBox="0 0 300 300">
+      <g class="g g0">
+        <ellipse cx="150" cy="255" rx="100" ry="22" fill="#5a3a1c"/>
+        <path d="M150 250C150 210 150 175 150 140" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M150 175C108 175 92 145 98 118C132 118 150 140 150 175Z" fill="#FEDD00"/>
+        <path d="M150 155C192 155 208 125 202 98C168 98 150 120 150 155Z" fill="#FEDD00"/>
+        <path d="M150 140C135 125 138 105 150 90C162 105 165 125 150 140Z" fill="#fff"/>
+      </g>
+      <g class="g g1">
+        <path d="M30 120C100 80 200 80 270 130" stroke="#006b2a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g fill="#009739"><ellipse cx="70" cy="95" rx="28" ry="13" transform="rotate(-25 70 95)"/><ellipse cx="135" cy="80" rx="28" ry="13" transform="rotate(10 135 80)"/><ellipse cx="205" cy="90" rx="28" ry="13" transform="rotate(25 205 90)"/></g>
+        <g fill="#d62839"><circle cx="90" cy="130" r="18"/><circle cx="135" cy="125" r="18"/><circle cx="180" cy="128" r="18"/><circle cx="225" cy="142" r="18"/><circle cx="112" cy="165" r="18"/><circle cx="160" cy="165" r="18"/><circle cx="205" cy="175" r="18"/></g>
+      </g>
+      <g class="g g2">
+        <g fill="#8a5a2b"><ellipse cx="110" cy="110" rx="36" ry="23" transform="rotate(-25 110 110)"/><ellipse cx="195" cy="105" rx="36" ry="23" transform="rotate(20 195 105)"/><ellipse cx="150" cy="160" rx="36" ry="23" transform="rotate(5 150 160)"/><ellipse cx="92" cy="170" rx="36" ry="23" transform="rotate(35 92 170)"/><ellipse cx="208" cy="170" rx="36" ry="23" transform="rotate(-30 208 170)"/></g>
+        <g stroke="#3b220d" stroke-width="4" fill="none" stroke-linecap="round"><path d="M80 118Q110 100 140 102"/><path d="M165 96Q195 90 225 112"/><path d="M118 158Q150 150 182 162"/><path d="M62 160Q92 160 118 178"/><path d="M180 180Q208 160 238 160"/></g>
+        <path class="fl" d="M150 272C115 250 132 232 138 208C152 226 175 232 164 258C178 252 182 262 150 272Z" fill="#FEDD00"/>
+        <path class="fl" d="M95 272C75 258 86 246 90 232C98 244 112 246 106 262Z" fill="#f59b00"/>
+        <path class="fl" d="M205 272C185 258 196 246 200 232C208 244 222 246 216 262Z" fill="#f59b00"/>
+      </g>
+      <g class="g g3">
+        <path class="steam" d="M115 85C100 65 130 55 115 32"/><path class="steam" d="M150 85C135 65 165 55 150 32"/><path class="steam" d="M185 85C170 65 200 55 185 32"/>
+        <ellipse cx="150" cy="262" rx="105" ry="17" fill="#fff" stroke="#009739" stroke-width="4"/>
+        <path d="M75 115H225C225 195 197 250 150 250C103 250 75 195 75 115Z" fill="#fff" stroke="#009739" stroke-width="4"/>
+        <path d="M78 148H222L219 168H81Z" fill="#009739"/>
+        <path d="M225 132C275 125 275 200 218 207" fill="none" stroke="#009739" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="150" cy="115" rx="75" ry="11" fill="#5a3a1c"/>
+      </g>
+    </svg>
+    <div class="label" id="label">Plantar</div>
+  </div>
+  <div class="steps">
+    <article class="step on" data-label="Plantar"><h2>A semente vai para a terra</h2><p>Um cafeeiro demora anos a crescer, à sombra e à chuva, antes de dar o primeiro fruto.</p></article>
+    <article class="step" data-label="Colher"><h2>O fruto fica vermelho</h2><p>Só colhemos a cereja quando está madura. Cada grão é escolhido à mão.</p></article>
+    <article class="step" data-label="Torrar"><h2>O fogo dá-lhe carácter</h2><p>Torramos em pequenos lotes, devagar, até o cheiro encher a sala.</p></article>
+    <article class="step" data-label="Servir"><h2>Chega à tua mesa</h2><p>Um expresso curto, um pingado ou um cafezinho coado, com pão de queijo ainda quente.</p></article>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div><h2>Uma cozinha mineira em casa de portugueses</h2><p>A Dona Lúcia chegou de Belo Horizonte com uma cafeteira italiana e a receita de pão de queijo da avó. Abriu três mesas, uma estante de livros e a porta de par em par. Hoje a casa tem cheiro de café a toda a hora e ninguém sai sem provar um brigadeiro.</p></div>
+  <ol class="tl" style="list-style:none">
+    <li><b>2012</b>Três mesas, uma cafeteira e o primeiro pão de queijo.</li>
+    <li><b>2016</b>Chega a torrefação própria e começamos a torrar aos sábados.</li>
+    <li><b>2021</b>A casa cresce, ganha esplanada e um balcão de doces.</li>
+  </ol>
+</section>
+
+<section class="menu" id="menu">
+  <h2>O que há na casa</h2>
+  <ul>
+    <li><b>Cafezinho coado</b><i></i><em>1,80 €</em></li>
+    <li><b>Expresso</b><i></i><em>1,10 €</em></li>
+    <li><b>Pingado</b><i></i><em>1,40 €</em></li>
+    <li><b>Pão de queijo</b><i></i><em>2,20 €</em></li>
+    <li><b>Coxinha de frango</b><i></i><em>2,80 €</em></li>
+    <li><b>Brigadeiro</b><i></i><em>1,50 €</em></li>
+    <li><b>Açaí na tigela</b><i></i><em>6,50 €</em></li>
+    <li><b>Suco de maracujá</b><i></i><em>3,20 €</em></li>
+  </ul>
+</section>
+
+<section class="gal" id="galeria">
+  <h2>Um cantinho do Brasil</h2>
+  <div class="gg">
+    <div class="t t1" style="--b:#009739;--c:#FEDD00"><span>☕</span><small>O balcão</small></div>
+    <div class="t" style="--b:#FEDD00;--c:#006b2a"><span>🧀</span><small>Pão de queijo</small></div>
+    <div class="t" style="--b:#fff;--c:#006b2a"><span>🍫</span><small>Brigadeiro</small></div>
+    <div class="t t4" style="--b:#006b2a;--c:#FEDD00"><span>🔥</span><small>Torra de sábado</small></div>
+    <div class="t" style="--b:#FEDD00;--c:#006b2a"><span>🥥</span><small>Coco queimado</small></div>
+    <div class="t" style="--b:#009739;--c:#fff"><span>🍇</span><small>Açaí</small></div>
+  </div>
+</section>
+
+<section class="quotes">
+  <h2>Quem já passou por cá</h2>
+  <div class="qs">
+    <blockquote>“O melhor pão de queijo que já comi fora de Minas. Voltei três dias seguidos.”<cite>Marta S.</cite></blockquote>
+    <blockquote>“Entrei só para um expresso e fiquei duas horas a ler. A casa abraça-nos.”<cite>João P.</cite></blockquote>
+    <blockquote>“O cafezinho coado tem o cheiro da casa da minha avó.”<cite>Beatriz L.</cite></blockquote>
+  </div>
+</section>
+
+<section class="take">
+  <h2>Leva um pedaço do Brasil</h2>
+  <div class="tg">
+    <div><h3>Festas</h3><p>Salgados, brigadeiros e bolos por encomenda, com dois dias de antecedência.</p></div>
+    <div><h3>Escritório</h3><p>Café fresco e pão de queijo na tua reunião, com entrega ao início da manhã.</p></div>
+    <div><h3>Em casa</h3><p>Café torrado aos sábados, em saco de 250 g, moído como preferires.</p></div>
+  </div>
+</section>
+
+<section class="visit" id="visita">
+  <div><h2>Vem tomar um café</h2><form class="rf" id="rf"><input id="rn" type="text" placeholder="O teu nome" aria-label="O teu nome"><input type="date" aria-label="Data"><select aria-label="Pessoas"><option>2 pessoas</option><option>1 pessoa</option><option>3 pessoas</option><option>4 pessoas</option><option>5 ou mais</option></select><button class="btn" type="submit">Reservar mesa</button><p class="ok" id="ok" role="status"></p></form></div>
+  <dl>
+    <dt>Segunda a sexta</dt><dd>8h às 19h</dd>
+    <dt>Sábado</dt><dd>9h às 20h</dd>
+    <dt>Domingo</dt><dd>9h às 14h</dd>
+    <dt>Morada</dt><dd>Rua do Café, 123</dd>
+  </dl>
+</section>
+<footer>© 2026 Café Brasil. Feito com carinho e muito café.</footer>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var FLAG='<svg viewBox="0 0 70 50" aria-hidden="true"><rect width="70" height="50" fill="#009739"/><path d="M35 5L64 25L35 45L6 25Z" fill="#FEDD00"/><circle cx="35" cy="25" r="10.5" fill="#002776"/><path d="M25.5 24.5Q36 21 44.5 27.5" stroke="#fff" stroke-width="2.4" fill="none"/></svg>';
+var h0=document.querySelector('.hero'),bt=document.createElement('div');bt.className='bunt';bt.setAttribute('aria-hidden','true');
+var nf=Math.max(8,Math.min(22,Math.round(innerWidth/75)));for(var k=0;k<nf;k++){var d=document.createElement('span');d.style.setProperty('--i',k);d.innerHTML=FLAG;bt.appendChild(d)}h0.appendChild(bt);
+var bar=document.getElementById('bar'),scene=document.getElementById('scene'),label=document.getElementById('label');
+var steps=[].slice.call(document.querySelectorAll('.step'));
+function prog(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+var beans=[];
+if(!reduce){var hero=document.querySelector('.hero');
+for(var i=0;i<9;i++){var b=document.createElement('span');b.className='bean';b.style.left=(5+Math.random()*88)+'%';b.style.top=(5+Math.random()*85)+'%';b.dataset.s=(0.05+Math.random()*0.25).toFixed(2);b.dataset.r=Math.round(Math.random()*180);hero.appendChild(b);beans.push(b)}
+for(var j=0;j<7;j++){var f=document.createElement('span');f.className='mf';f.innerHTML=FLAG;f.style.left=(4+Math.random()*88)+'%';f.style.top=(22+Math.random()*68)+'%';f.dataset.s=(0.08+Math.random()*0.3).toFixed(2);f.dataset.r=Math.round(Math.random()*60-30);hero.appendChild(f);beans.push(f)}}
+var tick=false;
+function frame(){tick=false;prog();if(scrollY<innerHeight*1.5)beans.forEach(function(b){b.style.transform='translateY('+(-scrollY*b.dataset.s)+'px) rotate('+(+b.dataset.r+scrollY*0.2)+'deg)'})}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+frame();
+try{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=steps.indexOf(e.target);steps.forEach(function(s){s.classList.remove('on')});e.target.classList.add('on');scene.dataset.step=i;label.textContent=e.target.dataset.label}})},{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(function(s){io.observe(s)})}catch(e){}
+var rf=document.getElementById('rf'),ok=document.getElementById('ok');
+if(rf)rf.addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('rn').value.trim()||'amigo';ok.textContent='Mesa reservada, '+n+'! Até já ☕';ok.classList.remove('show');void ok.offsetWidth;ok.classList.add('show')});
+})();
+</script>
+</body>
+</html>
